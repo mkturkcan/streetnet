@@ -28,10 +28,10 @@ Reference layers are drawn from NYC Open Data. Several datasets are incomplete, 
 
 ## Pilot benchmark and label-blind visual audit
 
-On the 9,652-panorama Upper Manhattan pilot test region (31,562 datum-aligned reference points), StreetNet achieves:
+On the held-out Upper Manhattan pilot test region (9,652 panoramas, 31,562 datum-aligned municipal reference points), StreetNet achieves:
 
-- **Municipal registry F1 (datum-aligned):** `0.569` F1 at 3 m (`0.641` at 5 m) on the eight surveyed inventories (+13.1 points over the strongest localization and fusion baseline) and `0.364` F1 at 3 m across all 14 layers.
-- **Large-N strictly label-blind visual audit (`N = 7,901` judgments, Qwen3.8-27B, 99.73% cross-class specificity, zero Qwen components inside StreetNet):** `85.1%` Rogan-Gladen error-adjusted macro precision across all 14 classes (`74.6%` raw blind agreement), with `94.0%` visible recall and `82.3%` real-world F1 across the seven curb-surveyed inventories. Genuine visible misses account for only `6.2%` of unmatched surveyed reference points, whereas most municipal false negatives arise from mis-geocoded or removed records and persistent parked-vehicle occlusion.
+- **Municipal registry F1 (datum-aligned):** `0.569` F1 at 3 m (`0.641` at 5 m) on the eight surveyed inventories (+13.1 points over the strongest baseline) and `0.364` F1 at 3 m across all 14 layers.
+- **Strictly label-blind visual audit (Qwen3.8-27B):** `85.1%` Rogan-Gladen error-adjusted macro precision across all 14 classes (`74.6%` raw blind agreement), with `94.0%` visible recall and `82.3%` real-world F1 across the seven curb-surveyed inventories (`N = 7,901` judgments, `99.73%` cross-class specificity, zero Qwen components inside StreetNet). Genuine visible misses account for `6.2%` of unmatched surveyed reference points, while most municipal false negatives arise from mis-geocoded or removed records and parked-vehicle occlusion.
 
 ## NYC Open Data reference layers
 

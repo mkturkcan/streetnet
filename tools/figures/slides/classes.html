@@ -20,20 +20,22 @@
 <div class="slide">
   <h1>The map covers 22 classes of street assets in eight groups</h1>
   <div class="grid" id="grid"></div>
-  <p class="cap foot">Text prompts of SAM 3 in monospace; curb ramps and catch basins are classes of Mask2Former trained on Mapillary Vistas. Tagged classes are experimental: precision below 0.67 in the pilot study's visual audit, or not audited.</p>
+  <p class="cap foot">SAM 3.1 prompts in monospace; curb ramps come from Mask2Former (Mapillary Vistas), and catch basins combine both detectors. Experimental classes are tagged.</p>
 </div>
 <script>
 async function build() {
   const [C, P] = await Promise.all([fetch("../../../streetnet/configs/classes.json").then(r => r.json()),
                                     fetch("../../../streetnet/configs/prompts.json").then(r => r.json())]);
-  const m2f = { curb_ramp: "Mask2Former: Curb Cut", storm_drain: "Mask2Former: Catch Basin" };
+  const m2fOnly = { curb_ramp: "Mask2Former: Curb Cut" };
+  const m2fEns = { storm_drain: "Mask2Former: Catch Basin" };
   const grid = document.getElementById("grid");
   C.groups.forEach((g, gi) => {
     const box = document.createElement("div"); box.className = "grp";
     box.innerHTML = `<div class="grp-h"><span class="sq lg" style="--c: var(--g${gi})"></span>${g}</div>`;
     for (const [k, c] of Object.entries(C.classes)) {
       if (c.group !== gi) continue;
-      let src = m2f[k] || P[k].prompts.map(p => `"${p}"`).join(", ");
+      let src = m2fOnly[k] || P[k].prompts.map(p => `"${p}"`).join(", ");
+      if (m2fEns[k]) src += ` + ${m2fEns[k]}`;
       if (k === "traffic_signal") src += `, "${P.pedestrian_signal.prompts[0]}"`;
       const d = document.createElement("div"); d.className = "cls";
       d.innerHTML = `<p class="n">${c.name}${c.experimental ? '<span class="tag">experimental</span>' : ""}</p><p class="p">${src}</p>`;

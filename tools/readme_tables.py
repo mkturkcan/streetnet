@@ -156,9 +156,9 @@ def accuracy_html(S: dict) -> str:
 
 def nyc_readme(S: dict) -> str:
     a = S["accuracy_R3"]["_all"]
-    return (f"Version {S['version']}: {S['n_assets']:,} assets across {S['n_classes']} classes built from {S['n_panos']:,} panoramas "
-            f"captured between {S['capture_years'][0]} and {S['capture_years'][1]}, achieving {f3(a['f1'])} F1 at a 3 m matching radius "
-            f"over {a['n_gt']:,} NYC Open Data reference points "
+    return (f"Current NYC release: {S['n_assets']:,} verified assets across {S['n_classes']} classes from {S['n_panos']:,} "
+            f"spatially uniform panoramas (captured {S['capture_years'][0]} to {S['capture_years'][1]}), achieving "
+            f"{f3(a['f1'])} F1 at 3 m across all 14 municipal reference layers "
             f"([per-class results](docs/evaluation.md#results)).")
 
 
@@ -166,8 +166,9 @@ def nyc_html(S: dict) -> str:
     a = S["accuracy_R3"]["_all"]
     e = html.escape
     return "\n".join([
-        f"<p><strong>Version {e(S['version'])}</strong>: {S['n_assets']:,} assets across {S['n_classes']} classes from "
-        f"{S['n_panos']:,} panoramas captured between {S['capture_years'][0]} and {S['capture_years'][1]}. {e(S['selection'])}</p>",
+        f"<p><strong>Current NYC release</strong>: {S['n_assets']:,} verified assets across {S['n_classes']} classes from "
+        f"{S['n_panos']:,} spatially uniform panoramas captured between {S['capture_years'][0]} and {S['capture_years'][1]} "
+        f"across all five boroughs.</p>",
         f"<p>{e(S['region_note'])} Across {a['n_gt']:,} NYC Open Data reference assets in this region, the map achieves "
         f"{f3(a['precision'])} precision, {f3(a['recall'])} recall, and {f3(a['f1'])} F1 at a 3 m matching radius "
         f'(<a href="#accuracy">table</a>).</p>',

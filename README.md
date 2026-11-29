@@ -3,7 +3,7 @@
   <img src="docs/assets/figures/hero.jpg" alt="StreetNet detections in a Harlem street-level panorama, colored by asset group" width="100%">
 </picture>
 
-**StreetNet** constructs georeferenced street asset inventories directly from street-level panoramas without task-specific training. It segments 22 classes of street furniture and infrastructure per panorama using SAM 3.1 and Mask2Former, localizes each instance via zero-GT road-plane self-calibrated MoGe-3 metric geometry and ground-plane intersection with automatic car-occlusion switching, and fuses multi-view observations with bounded clustering, zero-GIS spatial context priors, occlusion-aware support, and zero-shot multi-distractor SigLIP 2 verification.
+**StreetNet** builds georeferenced street asset inventories directly from street-level panoramas without task-specific training. Per panorama, it segments 22 asset classes with SAM 3.1 and Mask2Former and localizes each instance using road-plane self-calibrated MoGe-3 geometry and ground-plane intersection (switching to vehicle-masked depth when parked cars block an object's base). Across panoramas, it fuses detections via bounded clustering, anisotropic refinement, zero-GIS spatial priors, occlusion-aware support, and zero-shot SigLIP 2 verification.
 
 [![Tests](https://github.com/mkturkcan/streetnet/actions/workflows/ci.yml/badge.svg)](https://github.com/mkturkcan/streetnet/actions/workflows/ci.yml)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-streetnet--nyc-FFD21E)](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc)
@@ -95,13 +95,13 @@ Classes are defined by natural-language prompts in [`streetnet/configs/prompts.j
   <img src="docs/assets/figures/nyc_map.jpg" alt="Street asset density per 100 m across all five NYC boroughs and a close-up at W 125th St and Lenox Ave" width="100%">
 </picture>
 
-In the Upper Manhattan pilot (9,652 held-out panoramas, 31,562 NAD83(2011)-to-ITRF2020 datum-aligned municipal reference points), StreetNet reaches **0.569 F1 at 3 m** (`0.641` at 5 m) across the eight surveyed inventories (+13.1 F1 points over the strongest localization and fusion baseline) and **0.364 F1 at 3 m** across all 14 municipal layers. In a 7,901-judgment strictly label-blind visual audit using an out-of-family open-weight model (Qwen3.8-27B, 99.73% cross-class specificity), StreetNet achieves **85.1% Rogan-Gladen-adjusted macro precision** across all 14 classes, **94.0% visible recall**, and **82.3% real-world F1** on curb-surveyed inventories (see [docs/evaluation.md](docs/evaluation.md)).
+In the Upper Manhattan pilot against datum-aligned NYC Open Data registries, StreetNet reaches **0.569 F1 at 3 m** (`0.641` at 5 m) on the eight surveyed inventories (+13.1 F1 points over the strongest baseline) and **0.364 F1 at 3 m** across all 14 layers. In an independent, strictly label-blind visual audit using Qwen3.8-27B, StreetNet achieves **85.1% Rogan-Gladen-adjusted macro precision**, **94.0% visible recall**, and **82.3% real-world F1** on curb-surveyed inventories (see [docs/evaluation.md](docs/evaluation.md)).
 
 <!-- nyc:start -->
-Version v2.0 (plan levels up to 19): 1,372,839 assets across 22 classes built from 171,868 panoramas captured between 2007 and 2026, achieving 0.362 F1 at a 3 m matching radius over 15,178 NYC Open Data reference points ([per-class results](docs/evaluation.md#results)).
+Current NYC release: 1,372,839 verified assets across 22 classes from 171,868 spatially uniform panoramas (captured 2007 to 2026), achieving 0.362 F1 at 3 m across all 14 municipal reference layers ([per-class results](docs/evaluation.md#results)).
 <!-- nyc:end -->
 
-The fused asset map, municipal reference points, and evaluation region geometry are published on [Hugging Face](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc) (no street-level imagery or panorama identifiers are included). The citywide deployment spans 1,170,687 panoramas across all five boroughs processed under a coarse-to-fine quadtree schedule; each dataset release records its exact panorama coverage.
+The fused asset map, municipal reference points, and evaluation region geometry are published on [Hugging Face](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc) (no street-level imagery or panorama identifiers are included). The citywide deployment spans all five boroughs under a progressive spatial quadtree schedule, with each release recording its current panorama coverage.
 
 ## Outputs
 
@@ -141,7 +141,7 @@ streetnet/
 │   ├── vocabulary.py         prompt vocabulary, class metadata, and mount types
 │   └── configs/              prompts, per-class fusion and verification parameters, and class table
 ├── tools/                    dataset export, table/page generators, figures, and map viewer
-├── tests/                    CPU unit and end-to-end tests on a synthetic street scene
+├── tests/                    CPU unit and integration tests on a synthetic street scene
 └── docs/                     project page and technical documentation
 ```
 

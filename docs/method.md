@@ -92,13 +92,15 @@ Mask2Former (Swin-L backbone trained on Mapillary Vistas v1.2, 65 classes) runs 
 
 ### MoGe-3 metric geometry and road-plane self-calibration (`models/moge.py`, `geometry.fit_road_plane_scale`)
 
-MoGe-3 ViT-G (`Ruicheng/moge-3-vitg`, resolution level 9, 3 sparse refinement steps, 90 degree FOV, `float16`) predicts a metric 3D point map per view fused into a 1024 x 512 equirectangular range map `R`. Without external depth ground truth, each panorama's range map is self-calibrated against unobstructed near-field roadway pixels (`ROAD_SURFACE` in `L`, leveled ray `d_lev.z < -0.15`, analytical horizontal distance in `[3, 15]` m):
+MoGe-3 ViT-G (`Ruicheng/moge-3-vitg`, resolution level 9, 3 sparse refinement steps, 90 degree FOV, `float16`) predicts a metric 3D point map per view fused into a 1024 x 512 equirectangular range map `R`. Without external depth ground truth, each panorama's range map is self-calibrated against unobstructed roadway pixels (`ROAD_SURFACE` in `L`, leveled ray `d_lev.z < -0.15`, analytical horizontal distance in `[7, 15]` m, avoiding near-vehicle nadir blur):
 
 ```
 r_road = h / (-d_lev.z)
 alpha  = clip(median(r_road / R[road_pixels]), 0.6, 1.6)
 R_cal  = alpha * R
 ```
+
+During mapping, panoramas whose fitted `alpha` lies outside `[0.80, 1.20]` revert to native MoGe-3 scale (`alpha = 1.0`) to guard against corrupted road masks or nadir privacy blur.
 
 For each detection, two range statistics are extracted from `R_cal`:
 - `drng` (`d_strip`): median of five range samples on a vertical strip spanning 2% to 12% of box height above the ground-contact pixel (after pole association for pole-mounted detections).
@@ -154,7 +156,7 @@ retain candidate iff (conf + w_sig * sig2_comb >= conf_thr) and (sig2_comb >= si
 
 ### Per-class fusion and verification parameters
 
-Parameters in `streetnet/configs/fusion_params.json` were selected by per-class grid search maximizing 3 m F1 against datum-aligned NYC Open Data on the 478-panorama Upper Manhattan development split (fire alarm boxes and unreferenced classes use conservative open-vocabulary defaults).
+Parameters in `streetnet/configs/fusion_params.json` were selected by per-class grid search maximizing 3 m F1 against datum-aligned NYC Open Data on the Upper Manhattan development split (fire alarm boxes and unreferenced classes use conservative open-vocabulary defaults).
 
 <!-- params:start -->
 | Class | Source | R_max (m) | r_c (m) | Clustering | score_thr | min_support | conf_thr | w_sig | sig_thr | Tuned | Dev F1 at 3 m |

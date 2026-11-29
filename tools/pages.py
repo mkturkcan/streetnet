@@ -28,14 +28,16 @@ def slug(text: str) -> str:
 
 
 def inline(text: str) -> str:
-    """Inline Markdown to HTML: code spans first, then links, bold and italics on the remaining text."""
-    out, last = [], 0
-    for m in re.finditer(r"`([^`]+)`", text):
-        out.append(_inline_text(text[last:m.start()]))
-        out.append(f"<code>{html.escape(m.group(1))}</code>")
-        last = m.end()
-    out.append(_inline_text(text[last:]))
-    return "".join(out)
+    """Inline Markdown to HTML: protect code spans with placeholders, then parse links, bold, and italics."""
+    spans: list[str] = []
+
+    def stash(m):
+        spans.append(f"<code>{html.escape(m.group(1))}</code>")
+        return f"\x00CODE{len(spans) - 1}\x00"
+
+    masked = re.sub(r"`([^`]+)`", stash, text)
+    rendered = _inline_text(masked)
+    return re.sub(r"\x00CODE(\d+)\x00", lambda m: spans[int(m.group(1))], rendered)
 
 
 def _inline_text(t: str) -> str:

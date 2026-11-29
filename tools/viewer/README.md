@@ -10,7 +10,7 @@ Hosted deployment: Hugging Face Space [`mehmetkeremturkcan/streetnet-viewer`](ht
 pip install -e . && conda install -c conda-forge tippecanoe        # requires tippecanoe >= 2.17
 hf download mehmetkeremturkcan/streetnet-nyc --repo-type dataset --local-dir streetnet-nyc
 # Use the prebuilt archive (streetnet-nyc/tiles/streetnet-nyc.pmtiles),
-# or rebuild from GeoParquet (~1 min for 4M assets, 87 MB):
+# or rebuild from GeoParquet:
 python tools/viewer/build_tiles.py --assets streetnet-nyc/data/assets.parquet --out streetnet-nyc.pmtiles
 python tools/viewer/serve.py --pmtiles streetnet-nyc/tiles/streetnet-nyc.pmtiles   # open http://127.0.0.1:8000/viewer/
 ```
@@ -19,4 +19,4 @@ python tools/viewer/serve.py --pmtiles streetnet-nyc/tiles/streetnet-nyc.pmtiles
 
 ## Publishing
 
-The Hugging Face Space contains `index.html` (configured to load its local tile archive), `assets/fonts/`, and `streetnet-nyc.pmtiles`. `release/work/update_release.sh` rebuilds the archive automatically with each dataset release.
+The Hugging Face Space contains `index.html` (configured to load its local tile archive), `assets/fonts/`, and `streetnet-nyc.pmtiles`, rebuilt with `build_tiles.py` for each dataset release.
