@@ -17,7 +17,7 @@
 ## Quickstart
 
 ```bash
-git clone -b v2 https://github.com/mkturkcan/streetnet.git && cd streetnet
+git clone https://github.com/mkturkcan/streetnet.git && cd streetnet
 pip install -e ".[detect]"     # detection & verification: Linux, NVIDIA GPU, Python 3.10 to 3.12
 hf auth login                  # SAM 3.1 is gated; accept its license at huggingface.co/facebook/sam3.1 first
 ```
@@ -98,7 +98,7 @@ Classes are defined by natural-language prompts in [`streetnet/configs/prompts.j
 In the Upper Manhattan pilot (9,652 held-out panoramas, 31,562 NAD83(2011)-to-ITRF2020 datum-aligned municipal reference points), StreetNet reaches **0.569 F1 at 3 m** (`0.641` at 5 m) across the eight surveyed inventories (+13.1 F1 points over the strongest localization and fusion baseline) and **0.364 F1 at 3 m** across all 14 municipal layers. In a 7,901-judgment strictly label-blind visual audit using an out-of-family open-weight model (Qwen3.8-27B, 99.73% cross-class specificity), StreetNet achieves **85.1% Rogan-Gladen-adjusted macro precision** across all 14 classes, **94.0% visible recall**, and **82.3% real-world F1** on curb-surveyed inventories (see [docs/evaluation.md](docs/evaluation.md)).
 
 <!-- nyc:start -->
-Version v0.2 (plan levels up to 20): 4,265,125 assets across 22 classes built from 401,419 panoramas captured between 2007 and 2026, achieving 0.293 F1 at a 3 m matching radius over 29,806 NYC Open Data reference points ([per-class results](docs/evaluation.md#results)).
+Version v2.0 (plan levels up to 19): 1,372,839 assets across 22 classes built from 171,868 panoramas captured between 2007 and 2026, achieving 0.362 F1 at a 3 m matching radius over 15,178 NYC Open Data reference points ([per-class results](docs/evaluation.md#results)).
 <!-- nyc:end -->
 
 The fused asset map, municipal reference points, and evaluation region geometry are published on [Hugging Face](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc) (no street-level imagery or panorama identifiers are included). The citywide deployment spans 1,170,687 panoramas across all five boroughs processed under a coarse-to-fine quadtree schedule; each dataset release records its exact panorama coverage.
