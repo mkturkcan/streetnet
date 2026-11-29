@@ -43,7 +43,8 @@
       <h1>StreetNet</h1>
       <p class="lede">Open-vocabulary street asset inventories from street-level panoramas at city scale.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/mkturkcan/streetnet">
+        <a class="btn primary" href="https://doi.org/10.5281/zenodo.24665400">Paper</a>
+        <a class="btn" href="https://github.com/mkturkcan/streetnet">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
         <a class="btn" href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">NYC Asset Map</a>
         <a class="btn" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Map Viewer</a>
@@ -174,8 +175,8 @@
         <div class="stack" style="margin-top:36px">
           <div class="prose">
 <!-- nyc:start -->
-<p><strong>Current NYC release</strong>: 1,372,839 verified assets across 22 classes from 171,868 spatially uniform panoramas captured between 2007 and 2026 across all five boroughs.</p>
-<p>The evaluation region is the union of 15 m disks around the 2,552 mapped panoramas located within 20 m of the Upper Manhattan pilot footprint and at least 30 m from the development split used to tune fusion parameters. Across 15,178 NYC Open Data reference assets in this region, the map achieves 0.372 precision, 0.352 recall, and 0.362 F1 at a 3 m matching radius (<a href="#accuracy">table</a>).</p>
+<p><strong>Current NYC release</strong>: 3,088,313 verified assets across 22 classes from 401,419 spatially uniform panoramas captured between 2007 and 2026 across all five boroughs.</p>
+<p>The evaluation region is the union of 15 m disks around the 5,996 mapped panoramas located within 20 m of the Upper Manhattan pilot footprint and at least 30 m from the development split used to tune fusion parameters. Across 29,868 NYC Open Data reference assets in this region, the map achieves 0.334 precision, 0.381 recall, and 0.356 F1 at a 3 m matching radius (<a href="#accuracy">table</a>).</p>
 <p>The dataset distributes the fused asset map, municipal reference points, and evaluation region geometry; no imagery or panorama identifiers are included.</p>
 <!-- nyc:end -->
           </div>
@@ -202,21 +203,21 @@ hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &
 <!-- accuracy:start -->
 <div class="table-wrap"><table>
 <thead><tr><th>Class</th><th class="n">Ground truth</th><th class="n">Predicted</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Median error (m)</th></tr></thead><tbody>
-<tr><td class="cls"><span class="sq" style="background:var(--g5)"></span>Street tree</td><td class="n">5,389</td><td class="n">7,099</td><td class="n">0.555</td><td class="n">0.710</td><td class="n">0.623</td><td class="n">1.43</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g1)"></span>Traffic sign</td><td class="n">3,357</td><td class="n">2,303</td><td class="n">0.165</td><td class="n">0.113</td><td class="n">0.134</td><td class="n">2.30</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Sign pole</td><td class="n">1,813</td><td class="n">1,589</td><td class="n">0.068</td><td class="n">0.059</td><td class="n">0.063</td><td class="n">2.54</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Street light</td><td class="n">1,299</td><td class="n">1,166</td><td class="n">0.150</td><td class="n">0.135</td><td class="n">0.143</td><td class="n">1.54</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Curb ramp</td><td class="n">1,180</td><td class="n">726</td><td class="n">0.784</td><td class="n">0.475</td><td class="n">0.592</td><td class="n">1.16</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Fire hydrant</td><td class="n">681</td><td class="n">325</td><td class="n">0.420</td><td class="n">0.200</td><td class="n">0.271</td><td class="n">2.33</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Catch basin</td><td class="n">634</td><td class="n">276</td><td class="n">0.229</td><td class="n">0.099</td><td class="n">0.139</td><td class="n">1.48</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Bike rack</td><td class="n">380</td><td class="n">76</td><td class="n">0.263</td><td class="n">0.053</td><td class="n">0.088</td><td class="n">1.19</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g4)"></span>Trash can</td><td class="n">145</td><td class="n">402</td><td class="n">0.062</td><td class="n">0.172</td><td class="n">0.092</td><td class="n">2.10</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Fire alarm box</td><td class="n">82</td><td class="n">15</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">n/a</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Parking meter</td><td class="n">82</td><td class="n">79</td><td class="n">0.113</td><td class="n">0.110</td><td class="n">0.111</td><td class="n">2.74</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g7)"></span>Bench</td><td class="n">49</td><td class="n">487</td><td class="n">0.056</td><td class="n">0.551</td><td class="n">0.101</td><td class="n">1.64</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Bus shelter</td><td class="n">44</td><td class="n">36</td><td class="n">0.306</td><td class="n">0.250</td><td class="n">0.275</td><td class="n">2.89</td></tr>
-<tr><td class="cls"><span class="sq" style="background:var(--g7)"></span>LinkNYC kiosk</td><td class="n">43</td><td class="n">10</td><td class="n">0.500</td><td class="n">0.116</td><td class="n">0.189</td><td class="n">1.45</td></tr>
-<tr class="total"><td>All classes</td><td class="n">15,178</td><td class="n">14,589</td><td class="n">0.372</td><td class="n">0.352</td><td class="n">0.362</td><td class="n"></td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g5)"></span>Street tree</td><td class="n">9,821</td><td class="n">13,953</td><td class="n">0.520</td><td class="n">0.730</td><td class="n">0.607</td><td class="n">1.41</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g1)"></span>Traffic sign</td><td class="n">6,333</td><td class="n">5,979</td><td class="n">0.157</td><td class="n">0.148</td><td class="n">0.153</td><td class="n">2.37</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Sign pole</td><td class="n">3,395</td><td class="n">4,119</td><td class="n">0.069</td><td class="n">0.083</td><td class="n">0.075</td><td class="n">2.49</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Curb ramp</td><td class="n">2,962</td><td class="n">2,212</td><td class="n">0.759</td><td class="n">0.562</td><td class="n">0.646</td><td class="n">1.19</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g0)"></span>Street light</td><td class="n">2,405</td><td class="n">3,313</td><td class="n">0.146</td><td class="n">0.201</td><td class="n">0.169</td><td class="n">1.48</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g2)"></span>Catch basin</td><td class="n">1,588</td><td class="n">784</td><td class="n">0.296</td><td class="n">0.146</td><td class="n">0.196</td><td class="n">1.47</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Fire hydrant</td><td class="n">1,446</td><td class="n">797</td><td class="n">0.423</td><td class="n">0.233</td><td class="n">0.301</td><td class="n">2.25</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Bike rack</td><td class="n">817</td><td class="n">188</td><td class="n">0.217</td><td class="n">0.050</td><td class="n">0.082</td><td class="n">1.21</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g4)"></span>Trash can</td><td class="n">400</td><td class="n">1,086</td><td class="n">0.081</td><td class="n">0.220</td><td class="n">0.119</td><td class="n">2.13</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g3)"></span>Fire alarm box</td><td class="n">195</td><td class="n">50</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">n/a</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Parking meter</td><td class="n">186</td><td class="n">269</td><td class="n">0.147</td><td class="n">0.215</td><td class="n">0.175</td><td class="n">2.21</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g7)"></span>LinkNYC kiosk</td><td class="n">109</td><td class="n">35</td><td class="n">0.457</td><td class="n">0.147</td><td class="n">0.222</td><td class="n">1.28</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g7)"></span>Bench</td><td class="n">106</td><td class="n">1,355</td><td class="n">0.042</td><td class="n">0.538</td><td class="n">0.078</td><td class="n">1.46</td></tr>
+<tr><td class="cls"><span class="sq" style="background:var(--g6)"></span>Bus shelter</td><td class="n">105</td><td class="n">82</td><td class="n">0.354</td><td class="n">0.276</td><td class="n">0.310</td><td class="n">2.71</td></tr>
+<tr class="total"><td>All classes</td><td class="n">29,868</td><td class="n">34,222</td><td class="n">0.334</td><td class="n">0.381</td><td class="n">0.356</td><td class="n"></td></tr>
 </tbody></table></div>
 <!-- accuracy:end -->
         <p class="cap">Reference layers come from NYC Open Data. Several layers are partial or dated (work-order sign records, the 2015 tree census, and the 2019 ramp survey), so valid detections missing from a reference layer count as false positives. Median positional error is computed over pairs matched within 5 m. See <a href="evaluation.html">Evaluation</a> for full protocol details and source datasets.</p>
@@ -295,12 +296,13 @@ streetnet verify --index panos.parquet --images panoramas/ --run runs/city --map
     <div class="wrap stack">
       <div>
         <div class="sec-h"><h2>Citation</h2></div>
-<pre style="margin-top:24px"><code>@software{turkcan2026streetnet,
-  author  = {Turkcan, Mehmet Kerem},
-  title   = {{StreetNet}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale},
-  year    = {2026},
-  version = {0.2.0},
-  url     = {https://github.com/mkturkcan/streetnet}
+<pre style="margin-top:24px"><code>@misc{turkcan2026streetnet,
+  author    = {Turkcan, Mehmet Kerem},
+  title     = {{StreetNet}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24665400},
+  url       = {https://doi.org/10.5281/zenodo.24665400}
 }</code></pre>
       </div>
       <div>
@@ -324,7 +326,7 @@ streetnet verify --index panos.parquet --images panoramas/ --run runs/city --map
 <footer>
   <div class="wrap">
     <span>StreetNet · Imagery © Google · Reference data &amp; basemap: NYC Open Data</span>
-    <span><a href="https://github.com/mkturkcan/streetnet">GitHub</a> &emsp; <a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">Dataset</a> &emsp; <a href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Viewer</a> &emsp; <a href="method.html">Method</a></span>
+    <span><a href="https://doi.org/10.5281/zenodo.24665400">Paper</a> &emsp; <a href="https://github.com/mkturkcan/streetnet">GitHub</a> &emsp; <a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">Dataset</a> &emsp; <a href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Viewer</a> &emsp; <a href="method.html">Method</a></span>
   </div>
 </footer>
 </body>

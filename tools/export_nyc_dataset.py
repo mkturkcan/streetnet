@@ -275,12 +275,13 @@ This dataset is released under {LICENSES.get(a.license, a.license)}. Reference l
 ## Citation
 
 ```bibtex
-@software{{turkcan2026streetnet,
-  author  = {{Turkcan, Mehmet Kerem}},
-  title   = {{{{StreetNet}}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale}},
-  year    = {{2026}},
-  version = {{{__version__}}},
-  url     = {{{REPO}}}
+@misc{{turkcan2026streetnet,
+  author    = {{Turkcan, Mehmet Kerem}},
+  title     = {{{{StreetNet}}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale}},
+  year      = {{2026}},
+  publisher = {{Zenodo}},
+  doi       = {{10.5281/zenodo.24665400}},
+  url       = {{https://doi.org/10.5281/zenodo.24665400}}
 }}
 ```
 """

@@ -5,12 +5,13 @@
 
 **StreetNet** builds georeferenced street asset inventories directly from street-level panoramas without task-specific training. Per panorama, it segments 22 asset classes with SAM 3.1 and Mask2Former and localizes each instance using road-plane self-calibrated MoGe-3 geometry and ground-plane intersection (switching to vehicle-masked depth when parked cars block an object's base). Across panoramas, it fuses detections via bounded clustering, anisotropic refinement, zero-GIS spatial priors, occlusion-aware support, and zero-shot SigLIP 2 verification.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665400.svg)](https://doi.org/10.5281/zenodo.24665400)
 [![Tests](https://github.com/mkturkcan/streetnet/actions/workflows/ci.yml/badge.svg)](https://github.com/mkturkcan/streetnet/actions/workflows/ci.yml)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-streetnet--nyc-FFD21E)](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-2a78d6)](LICENSE)
 
-**[Project Page](https://mkturkcan.github.io/streetnet/)** &emsp; **[Method](docs/method.md)** &emsp;
+**[Paper](https://doi.org/10.5281/zenodo.24665400)** &emsp; **[Project Page](https://mkturkcan.github.io/streetnet/)** &emsp; **[Method](docs/method.md)** &emsp;
 **[Data Formats](docs/data.md)** &emsp; **[Evaluation](docs/evaluation.md)** &emsp;
 **[NYC Asset Map](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc)** &emsp; **[Map Viewer](https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer)** &emsp; **[Citation](#citation)**
 
@@ -98,7 +99,7 @@ Classes are defined by natural-language prompts in [`streetnet/configs/prompts.j
 In the Upper Manhattan pilot against datum-aligned NYC Open Data registries, StreetNet reaches **0.569 F1 at 3 m** (`0.641` at 5 m) on the eight surveyed inventories (+13.1 F1 points over the strongest baseline) and **0.364 F1 at 3 m** across all 14 layers. In an independent, strictly label-blind visual audit using Qwen3.8-27B, StreetNet achieves **85.1% Rogan-Gladen-adjusted macro precision**, **94.0% visible recall**, and **82.3% real-world F1** on curb-surveyed inventories (see [docs/evaluation.md](docs/evaluation.md)).
 
 <!-- nyc:start -->
-Current NYC release: 1,372,839 verified assets across 22 classes from 171,868 spatially uniform panoramas (captured 2007 to 2026), achieving 0.362 F1 at 3 m across all 14 municipal reference layers ([per-class results](docs/evaluation.md#results)).
+Current NYC release: 3,088,313 verified assets across 22 classes from 401,419 spatially uniform panoramas (captured 2007 to 2026), achieving 0.356 F1 at 3 m across all 14 municipal reference layers ([per-class results](docs/evaluation.md#results)).
 <!-- nyc:end -->
 
 The fused asset map, municipal reference points, and evaluation region geometry are published on [Hugging Face](https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc) (no street-level imagery or panorama identifiers are included). The citywide deployment spans all five boroughs under a progressive spatial quadtree schedule, with each release recording its current panorama coverage.
@@ -174,11 +175,12 @@ This research is supported by the ERC for Smart Streetscapes, funded through NSF
 ## Citation
 
 ```bibtex
-@software{turkcan2026streetnet,
-  author  = {Turkcan, Mehmet Kerem},
-  title   = {{StreetNet}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale},
-  year    = {2026},
-  version = {0.2.0},
-  url     = {https://github.com/mkturkcan/streetnet}
+@misc{turkcan2026streetnet,
+  author    = {Turkcan, Mehmet Kerem},
+  title     = {{StreetNet}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24665400},
+  url       = {https://doi.org/10.5281/zenodo.24665400}
 }
 ```

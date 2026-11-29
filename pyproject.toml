@@ -44,6 +44,7 @@ dev = ["pytest>=8", "ruff>=0.6", "matplotlib>=3.8"]
 streetnet = "streetnet.cli:main"
 
 [project.urls]
+Paper = "https://doi.org/10.5281/zenodo.24665400"
 Repository = "https://github.com/mkturkcan/streetnet"
 "Asset map" = "https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc"
 

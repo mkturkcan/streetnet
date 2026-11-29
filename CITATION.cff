@@ -1,17 +1,32 @@
 cff-version: 1.2.0
-message: "If you use StreetNet or its New York City asset map, please cite it using the metadata below."
+message: "If you use StreetNet or its New York City asset map, please cite the preprint below."
 title: "StreetNet: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale"
 type: software
 authors:
   - family-names: Turkcan
     given-names: Mehmet Kerem
+    affiliation: Columbia University
 version: 0.2.0
-date-released: 2026-11-27
+date-released: 2026-11-30
+doi: 10.5281/zenodo.24665400
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/mkturkcan/streetnet"
+url: "https://mkturkcan.github.io/streetnet/"
 keywords:
   - street assets
   - asset inventory
   - street-level imagery
   - open-vocabulary segmentation
   - geospatial mapping
+preferred-citation:
+  type: article
+  title: "StreetNet: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale"
+  authors:
+    - family-names: Turkcan
+      given-names: Mehmet Kerem
+      affiliation: Columbia University
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24665400
+  url: "https://doi.org/10.5281/zenodo.24665400"
