@@ -6,7 +6,7 @@
 <title>Evaluation | StreetNet</title>
 <meta name="description" content="StreetNet documentation: Evaluation.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#090d14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -17,10 +17,14 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="StreetNet, project page">
-      <span class="mark" aria-hidden="true"><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g5)"></i></span>StreetNet</a>
+      <img class="brand-logo" src="assets/img/logo.svg" width="28" height="28" alt="">StreetNet</a>
     <nav class="links" aria-label="Documentation"><a href="method.html">Method</a><a href="data.html">Data formats</a><a href="evaluation.html" class=on>Evaluation</a><a href="performance.html">Performance</a></nav>
     <div class="end">
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch the theme"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 2.75h5.6a2.45 2.45 0 0 1 2.45 2.45v5.6z" fill="currentColor"/></svg></button>
+      <a class="nav-cta" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer" aria-label="Open interactive Map Viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>Map Viewer</span>
+      </a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       <a class="icon-btn" href="https://github.com/mkturkcan/streetnet/blob/main/docs/evaluation.md" aria-label="This document on GitHub">Markdown</a>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
     </div>

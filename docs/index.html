@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreetNet</title>
-<meta name="description" content="StreetNet constructs open-vocabulary street asset inventories from street-level panoramas via concept segmentation, single-view metric localization, and cross-panorama fusion.">
+<title>StreetNet: Open-Vocabulary Street Asset Inventories at City Scale</title>
+<meta name="description" content="StreetNet builds open-vocabulary street asset inventories from street-level panoramas via concept segmentation, self-calibrated metric localization, and multi-view fusion.">
 <meta property="og:title" content="StreetNet">
 <meta property="og:description" content="Open-vocabulary street asset inventories from street-level panoramas at city scale.">
 <meta property="og:image" content="https://mkturkcan.github.io/streetnet/assets/figures/hero.jpg">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#090d14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -18,64 +18,132 @@
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="StreetNet, top of the page">
-      <span class="mark" aria-hidden="true"><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g5)"></i></span>StreetNet</a>
+    <a class="brand" href="#top" aria-label="StreetNet, top of page">
+      <img class="brand-logo" src="assets/img/logo.svg" width="28" height="28" alt="">StreetNet</a>
     <nav class="links" aria-label="Sections">
-      <a href="#videos">Videos</a><a href="#method">Method</a><a href="#classes">Classes</a><a href="#nyc">New York City</a>
-      <a href="#accuracy">Accuracy</a><a href="#quickstart">Quickstart</a><a href="#docs">Documentation</a>
+      <a href="#videos">Videos</a>
+      <a href="#method">Method</a>
+      <a href="#classes">Classes</a>
+      <a href="#nyc">Dataset</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#docs">Docs</a>
     </nav>
     <div class="end">
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch the theme"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 2.75h5.6a2.45 2.45 0 0 1 2.45 2.45v5.6z" fill="currentColor"/></svg></button>
+      <a class="nav-cta" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer" aria-label="Open interactive Map Viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>Map Viewer</span>
+      </a>
       <a class="icon-btn" href="https://github.com/mkturkcan/streetnet" aria-label="StreetNet on GitHub">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <button class="icon-btn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
     </div>
   </div>
   <div class="sheet" id="sheet">
-    <a href="#videos">Videos</a><a href="#method">Method</a><a href="#classes">Classes</a><a href="#nyc">New York City</a>
-    <a href="#accuracy">Accuracy</a><a href="#quickstart">Quickstart</a><a href="#docs">Documentation</a>
+    <a href="#videos">Videos</a>
+    <a href="#method">Method</a>
+    <a href="#classes">Classes</a>
+    <a href="#nyc">Dataset</a>
+    <a href="#accuracy">Accuracy</a>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#docs">Docs</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <h1>StreetNet</h1>
-      <p class="lede">Open-vocabulary street asset inventories from street-level panoramas at city scale.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://doi.org/10.5281/zenodo.24665400">Paper</a>
-        <a class="btn" href="https://github.com/mkturkcan/streetnet">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
-        <a class="btn" href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">NYC Asset Map</a>
-        <a class="btn" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Map Viewer</a>
-        <a class="btn" href="#quickstart">Quickstart</a>
-        <a class="btn" href="method.html">Method</a>
+      <div class="hero-head">
+        <a class="eyebrow-pill" href="https://doi.org/10.5281/zenodo.24665400">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Preprint · DOI 10.5281/zenodo.24665400</span>
+        </a>
+        <div class="hero-title">
+          <img class="hero-logo" src="assets/img/logo.svg" width="58" height="58" alt="">
+          <h1>StreetNet</h1>
+        </div>
+        <p class="lede">Open-vocabulary street asset inventories from street-level panoramas at city scale.</p>
+        <p class="hero-meta">
+          <strong>Mehmet Kerem Turkcan</strong>
+          <span>·</span>
+          <span>Columbia University</span>
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://doi.org/10.5281/zenodo.24665400">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+            <span>Paper</span>
+          </a>
+          <a class="btn map-cta" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            <span>Map Viewer</span>
+            <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/mkturkcan/streetnet">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>Code</span>
+          </a>
+          <a class="btn" href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span>Dataset</span>
+            <span class="btn-tag">NYC Asset Map</span>
+          </a>
+        </div>
       </div>
+
       <figure class="hero-fig">
         <div class="photo"><img src="assets/img/hero.jpg" width="2400" height="1000" alt="Street intersection in Harlem showing segmented street lights, signal poles, traffic signals, trash cans, manhole covers, curb ramps, and street trees colored by asset group"><span class="credit">Imagery © Google</span></div>
-        <figcaption class="cap">Street asset detections in a Harlem panorama, colored by asset group.</figcaption>
+        <figcaption class="cap">Open-vocabulary detections in a Harlem panorama, colored by asset group.</figcaption>
       </figure>
+
+      <div class="metrics" aria-label="Key project highlights">
+        <div class="metric">
+          <span class="val"><!-- stat-assets:start -->3.09M<!-- stat-assets:end --></span>
+          <span class="lbl">Verified NYC assets</span>
+          <span class="sub"><!-- stat-panos:start -->401k panoramas across 5 boroughs<!-- stat-panos:end --></span>
+        </div>
+        <div class="metric">
+          <span class="val">22</span>
+          <span class="lbl">Asset classes</span>
+          <span class="sub">Open-vocabulary prompts &amp; panoptics</span>
+        </div>
+        <div class="metric">
+          <span class="val">82.3%</span>
+          <span class="lbl">Audited real-world F1</span>
+          <span class="sub">85.1% label-blind macro precision</span>
+        </div>
+        <div class="metric">
+          <span class="val">0</span>
+          <span class="lbl">Training labels required</span>
+          <span class="sub">Training-free foundation model pipeline</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="videos">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Videos</h2>
-        <p>Overview trailer and methodology presentation covering the Upper Manhattan pilot evaluation and five-borough deployment.</p>
+        <span class="eyebrow">Videos</span>
+        <h2>See StreetNet in action</h2>
+        <p>Overview trailer and methodology walkthrough covering the Upper Manhattan pilot evaluation and five-borough New York City deployment.</p>
       </div>
       <div class="sec-body videos">
         <figure class="video">
-          <div class="photo"><video controls preload="none" playsinline poster="assets/video/trailer.jpg" aria-label="StreetNet trailer">
+          <div class="photo"><video controls preload="none" playsinline poster="assets/video/trailer.jpg" aria-label="StreetNet overview trailer">
             <source src="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-media/resolve/main/streetnet_trailer.mp4" type="video/mp4"></video></div>
           <h3>Overview Trailer <span>1:50</span></h3>
-          <p>Walkthrough of mapped asset classes, per-panorama segmentation, and the interactive pilot inventory linking mapped assets back to their source panoramas.</p>
+          <p>Walkthrough of mapped asset classes, per-panorama segmentation, and the interactive inventory linking mapped assets back to their source panoramas.</p>
         </figure>
         <figure class="video">
           <div class="photo"><video controls preload="none" playsinline poster="assets/video/methodology.jpg" aria-label="StreetNet methodology video">
             <source src="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-media/resolve/main/streetnet_methodology.mp4" type="video/mp4"></video></div>
           <h3>Methodology <span>3:24</span></h3>
-          <p>Structured walkthrough of perspective projection, SAM 3.1 and Mask2Former segmentation, zero-GT self-calibrated MoGe-3 ranging, multi-view fusion, SigLIP 2 verification, pilot benchmarks, label-blind visual auditing, and city-scale deployment.</p>
+          <p>Structured walkthrough of perspective projection, SAM 3.1 and Mask2Former segmentation, self-calibrated MoGe-3 ranging, multi-view fusion, SigLIP 2 verification, label-blind visual auditing, and city-scale deployment.</p>
         </figure>
       </div>
       <p class="note">Videos cover the Upper Manhattan pilot evaluation and five-borough New York City deployment across 22 street asset classes. Imagery © Google; reference data: NYC Open Data.</p>
@@ -85,30 +153,31 @@
   <section class="block" id="method">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Method</h2>
-        <p>GPU detection runs once per panorama to produce compact instance records. CPU mapping operates solely on those records, localizing each detection in a metric coordinate frame and fusing observations across overlapping panoramas.</p>
+        <span class="eyebrow">Method</span>
+        <h2>Decoupled detection, ranging, and fusion</h2>
+        <p>GPU detection runs once per panorama to emit compact geometric records. CPU mapping operates solely on those records, localizing each detection in a metric coordinate frame and fusing observations across overlapping panoramas.</p>
       </div>
       <div class="sec-body">
         <figure class="fig">
-          <a href="assets/figures/overview.jpg" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/overview-dark.jpg" media="(prefers-color-scheme: dark)" data-dark>
+          <a href="assets/figures/overview.jpg" class="zoom" aria-label="Inspect pipeline overview figure"><picture><source srcset="assets/figures/overview-dark.jpg" media="(prefers-color-scheme: dark)" data-dark>
             <img src="assets/figures/overview.jpg" width="2400" height="1660" loading="lazy" alt="Equirectangular panorama with four perspective cutouts, segmented assets, self-calibrated MoGe-3 metric range with ground-contact points, and top-down multi-view fusion"></picture></a>
         </figure>
         <div class="facts">
           <div class="fact"><h3>Perspective views</h3><p>Four evenly spaced pinhole views per panorama, each with a 90° field of view, −10° pitch, and 1008 × 1008 resolution.</p></div>
-          <div class="fact"><h3>Segmentation</h3><p>SAM 3.1 segments 34 natural-language prompts in fixed-shape batches. Mask2Former (Mapillary Vistas) segments curb ramps, ensembles catch basins, and supplies road, crosswalk, manhole, and vehicle semantics.</p></div>
+          <div class="fact"><h3>Open-vocabulary segmentation</h3><p>SAM 3.1 segments 34 natural-language prompts in fixed-shape batches. Mask2Former (Mapillary Vistas) segments curb ramps, ensembles catch basins, and supplies street-scene semantics.</p></div>
           <div class="fact"><h3>Self-calibrated depth</h3><p>MoGe-3 (ViT-G) predicts metric 3D point maps self-calibrated per panorama against unobstructed roadway pixels without external LiDAR or ground truth.</p></div>
-          <div class="fact"><h3>Occlusion-aware localization</h3><p>Distance-prone classes use self-calibrated MoGe-3 range; ground and surface classes intersect a leveled ground plane unless parked cars hide the base, automatically switching to vehicle-masked interior depth.</p></div>
-          <div class="fact"><h3>Fusion and verification</h3><p>Bounded average-linkage clustering, anisotropic Cauchy refinement, zero-GIS crosswalk/manhole priors, occlusion-aware adaptive support, and zero-shot multi-distractor SigLIP 2 verification.</p></div>
-          <div class="fact"><h3>City-scale deployment</h3><p>GPU detection writes compact Parquet records alongside lightweight crosswalk and occlusion sidecars; CPU mapping parallelizes over 1 km tiles with 60 m halos.</p></div>
+          <div class="fact"><h3>Occlusion-aware localization</h3><p>Distance-prone classes use self-calibrated MoGe-3 range; ground and surface classes intersect a leveled ground plane unless parked cars hide the base, switching automatically to vehicle-masked depth.</p></div>
+          <div class="fact"><h3>Fusion and verification</h3><p>Bounded average-linkage clustering, anisotropic Cauchy refinement, zero-GIS crosswalk and manhole priors, occlusion-aware adaptive support, and zero-shot SigLIP 2 verification.</p></div>
+          <div class="fact"><h3>City-scale tiling</h3><p>GPU detection writes compact Parquet records alongside lightweight crosswalk and occlusion sidecars; CPU mapping parallelizes over 1 km tiles with 60 m halos.</p></div>
         </div>
         <figure class="fig" style="margin-top:40px">
-          <a href="assets/figures/pipeline.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/pipeline-dark.png" media="(prefers-color-scheme: dark)" data-dark>
-            <img src="assets/figures/pipeline.png" width="2400" height="1344" loading="lazy" alt="Two-stage pipeline: per-panorama GPU detection, tiled CPU mapping, and evaluation against reference points"></picture></a>
+          <a href="assets/figures/pipeline.png" class="zoom" aria-label="Inspect pipeline architecture diagram"><picture><source srcset="assets/figures/pipeline-dark.png" media="(prefers-color-scheme: dark)" data-dark>
+            <img src="assets/figures/pipeline.png" width="2400" height="1344" loading="lazy" alt="Decoupled pipeline: per-panorama GPU detection, tiled CPU mapping, verification, and evaluation"></picture></a>
         </figure>
         <figure class="fig" style="margin-top:32px">
-          <a href="assets/figures/placement.png" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/placement-dark.png" media="(prefers-color-scheme: dark)" data-dark>
+          <a href="assets/figures/placement.png" class="zoom" aria-label="Inspect localization rules diagram"><picture><source srcset="assets/figures/placement-dark.png" media="(prefers-color-scheme: dark)" data-dark>
             <img src="assets/figures/placement.png" width="2400" height="1080" loading="lazy" alt="Side view of ground-plane, metric-range, and pole-carrier localization rules alongside top-down multi-view fusion across three panoramas"></picture></a>
-          <figcaption>See <a href="method.html">Method</a> for complete stage-by-stage pseudocode, constants, and per-class fusion parameters.</figcaption>
+          <figcaption>See <a href="method.html">Method</a> for stage-by-stage pseudocode, geometric constants, and per-class fusion parameters.</figcaption>
         </figure>
       </div>
     </div>
@@ -117,8 +186,9 @@
   <section class="block" id="classes">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Classes</h2>
-        <p>StreetNet maps 22 asset classes organized into eight functional groups. Classes are specified by natural-language SAM 3.1 prompts and can be customized for new vocabularies; curb ramps come from Mask2Former and catch basins ensemble both detectors.</p>
+        <span class="eyebrow">Taxonomy</span>
+        <h2>22 street asset classes</h2>
+        <p>Classes are specified by natural-language SAM 3.1 prompts across eight functional groups and can be customized for new vocabularies; curb ramps come from Mask2Former and catch basins ensemble both detectors.</p>
       </div>
       <div class="sec-body">
 <!-- classes:start -->
@@ -164,12 +234,30 @@
   <section class="block" id="nyc">
     <div class="wrap">
       <div class="sec-h">
-        <h2>New York City</h2>
+        <span class="eyebrow">Dataset</span>
+        <h2>NYC Asset Map</h2>
         <p>The citywide deployment spans all five boroughs of New York City, ordering panoramas coarse-to-fine via a spatial quadtree to maintain uniform coverage as the run progresses.</p>
       </div>
       <div class="sec-body">
+        <div class="viewer-banner">
+          <div class="viewer-banner-info">
+            <div class="viewer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            </div>
+            <div>
+              <h3>Explore the interactive NYC Map Viewer</h3>
+              <p>Stream millions of georeferenced street assets directly in your browser with class filters, confidence sliders, and point-level metadata inspection.</p>
+            </div>
+          </div>
+          <a class="btn map-cta" href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            <span>Open Map Viewer</span>
+            <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+
         <figure class="fig">
-          <a href="assets/figures/nyc_map.jpg" class="zoom" aria-label="Open figure at full size"><picture><source srcset="assets/figures/nyc_map-dark.jpg" media="(prefers-color-scheme: dark)" data-dark>
+          <a href="assets/figures/nyc_map.jpg" class="zoom" aria-label="Inspect New York City asset density map"><picture><source srcset="assets/figures/nyc_map-dark.jpg" media="(prefers-color-scheme: dark)" data-dark>
             <img src="assets/figures/nyc_map.jpg" width="2400" height="1646" loading="lazy" alt="Asset density per 100 m of street across the five boroughs and a close-up at W 125th St and Lenox Ave"></picture></a>
         </figure>
         <div class="stack" style="margin-top:36px">
@@ -180,10 +268,11 @@
 <p>The dataset distributes the fused asset map, municipal reference points, and evaluation region geometry; no imagery or panorama identifiers are included.</p>
 <!-- nyc:end -->
           </div>
-          <div class="steps">
-            <div class="step"><h3>Download the map</h3>
-<pre><code>hf download mehmetkeremturkcan/streetnet-nyc --repo-type dataset --local-dir streetnet-nyc</code></pre></div>
-            <div class="step"><h3>Read it with pandas</h3>
+          <div class="pair">
+            <div class="step"><h3>Download via Hugging Face</h3>
+<pre><code>hf download mehmetkeremturkcan/streetnet-nyc \
+  --repo-type dataset --local-dir streetnet-nyc</code></pre></div>
+            <div class="step"><h3>Load GeoParquet in Python</h3>
 <pre><code>import pandas as pd
 assets = pd.read_parquet("hf://datasets/mehmetkeremturkcan/streetnet-nyc/data/assets.parquet")
 hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &gt;= 2)]</code></pre></div>
@@ -196,8 +285,9 @@ hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &
   <section class="block" id="accuracy">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Accuracy</h2>
-        <p>Same-class predictions and municipal reference points are matched one-to-one within a 3 m radius inside a disjoint test region of the pilot footprint, excluding the development split used for hyperparameter tuning.</p>
+        <span class="eyebrow">Benchmarks</span>
+        <h2>Municipal registry accuracy</h2>
+        <p>Same-class predictions and datum-aligned NYC Open Data reference points are matched one-to-one within a 3 m radius inside a disjoint test region of the pilot footprint.</p>
       </div>
       <div class="sec-body">
 <!-- accuracy:start -->
@@ -220,7 +310,7 @@ hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &
 <tr class="total"><td>All classes</td><td class="n">29,868</td><td class="n">34,222</td><td class="n">0.334</td><td class="n">0.381</td><td class="n">0.356</td><td class="n"></td></tr>
 </tbody></table></div>
 <!-- accuracy:end -->
-        <p class="cap">Reference layers come from NYC Open Data. Several layers are partial or dated (work-order sign records, the 2015 tree census, and the 2019 ramp survey), so valid detections missing from a reference layer count as false positives. Median positional error is computed over pairs matched within 5 m. See <a href="evaluation.html">Evaluation</a> for full protocol details and source datasets.</p>
+        <p class="cap">Reference layers come from NYC Open Data. Several layers are partial or dated (work-order sign records, the 2015 tree census, and the 2019 ramp survey), so valid detections missing from a reference layer count as false positives. Median positional error is computed over pairs matched within 5 m. See <a href="evaluation.html">Evaluation</a> for full protocol details and the label-blind visual audit.</p>
       </div>
     </div>
   </section>
@@ -228,22 +318,25 @@ hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &
   <section class="block" id="throughput">
     <div class="wrap">
       <div class="sec-h">
-        <h2>Throughput</h2>
-        <p>Measured during the citywide New York City run on four NVIDIA RTX PRO 6000 Blackwell Max-Q GPUs (one detection worker per GPU).</p>
+        <span class="eyebrow">Performance</span>
+        <h2>Measured city-scale throughput</h2>
+        <p>Benchmarked during the citywide New York City run on four NVIDIA RTX PRO 6000 GPUs and a 48-core CPU host.</p>
       </div>
       <div class="sec-body split">
         <div class="table-wrap"><table>
-          <thead><tr><th>Stage (per panorama)</th><th class="n">Model</th></tr></thead>
+          <thead><tr><th>Pipeline stage</th><th class="n">Measured speed</th></tr></thead>
           <tbody>
-            <tr><td>Concept segmentation (4 views × 34 prompts, lazy mask head)</td><td class="n">SAM 3.1</td></tr>
-            <tr><td>Panoptic and scene semantics (4 views at 1024 px)</td><td class="n">Mask2Former Swin-L</td></tr>
-            <tr><td>Self-calibrated monocular metric 3D geometry (4 views)</td><td class="n">MoGe-3 (ViT-G)</td></tr>
-            <tr><td>Per-candidate zero-shot verification (tight + wide crops)</td><td class="n">SigLIP 2 (SO400M)</td></tr>
+            <tr><td>Per-panorama detection (1 GPU, 4 views × 34 prompts)</td><td class="n">1.49 s / pano</td></tr>
+            <tr><td>Multi-GPU detection (4 GPUs, compiled SAM 3.1)</td><td class="n">9,600 panos / h</td></tr>
+            <tr><td>Tiled CPU fusion (48 cores, 171k panos)</td><td class="n">66 s</td></tr>
+            <tr><td>Zero-shot SigLIP 2 verification (4 GPUs, 2.05M cand.)</td><td class="n">40 min</td></tr>
+            <tr class="total"><td>Full New York City detection (4 GPUs)</td><td class="n">≈ 5.1 days</td></tr>
           </tbody></table></div>
         <dl class="kv">
+          <dt>Foundation models</dt><dd>SAM 3.1, Mask2Former Swin-L, MoGe-3 (ViT-G), SigLIP 2 (SO400M)</dd>
           <dt>Hardware</dt><dd>4 × NVIDIA RTX PRO 6000 (96 GB)</dd>
-          <dt>Detection sidecars</dt><dd>Parquet + crosswalk points + 1 KiB occlusion mask</dd>
-          <dt>Details</dt><dd><a href="performance.html">Optimizations and reproducibility</a></dd>
+          <dt>Sidecars</dt><dd>Parquet records + crosswalk points + 1 KiB occlusion mask</dd>
+          <dt>Deep dive</dt><dd><a href="performance.html">Optimizations &amp; reproducibility</a></dd>
         </dl>
       </div>
     </div>
@@ -252,6 +345,7 @@ hydrants = assets[(assets["class"] == "fire_hydrant") &amp; (assets["support"] &
   <section class="block" id="quickstart">
     <div class="wrap">
       <div class="sec-h">
+        <span class="eyebrow">Get Started</span>
         <h2>Quickstart</h2>
         <p>Detection and verification require Linux, an NVIDIA GPU, and Python 3.10 to 3.12. Mapping and evaluation run on CPU with Python 3.10+.</p>
       </div>
@@ -265,9 +359,11 @@ hf auth login                  <span class="c"># SAM 3.1 is gated; accept its li
 streetnet status --index panos.parquet --run runs/city</code></pre></div>
         <div class="step"><h3><span class="step-n">3</span>Fuse and verify</h3>
 <pre><code>streetnet map --index panos.parquet --run runs/city --name city --defer-verify
-streetnet verify --index panos.parquet --images panoramas/ --run runs/city --map runs/city/map/city_assets.parquet --out runs/city/map/city_verified_assets.parquet --gpus 0,1,2,3</code></pre></div>
+streetnet verify --index panos.parquet --images panoramas/ --run runs/city \
+  --map runs/city/map/city_assets.parquet --out runs/city/map/city_verified_assets.parquet --gpus 0,1,2,3</code></pre></div>
         <div class="step"><h3><span class="step-n">4</span>Evaluate against municipal reference data</h3>
-<pre><code>streetnet eval --index panos.parquet --map runs/city/map/city_verified_assets.parquet --gt reference.parquet --gt-datum nad83</code></pre></div>
+<pre><code>streetnet eval --index panos.parquet --map runs/city/map/city_verified_assets.parquet \
+  --gt reference.parquet --gt-datum nad83</code></pre></div>
         <details class="more"><summary>Inputs and installation notes</summary>
           <ul>
             <li>The panorama index contains one row per panorama (<code>pano_id</code>, <code>lat</code>, <code>lon</code>, <code>heading</code>, and optional <code>pitch</code>, <code>roll</code>, and camera height <code>h</code>). Reference tables specify <code>gt_key</code>, <code>lon</code>, and <code>lat</code>. See <a href="data.html">Data formats</a> for full schemas.</li>
@@ -282,42 +378,52 @@ streetnet verify --index panos.parquet --images panoramas/ --run runs/city --map
 
   <section class="block" id="docs">
     <div class="wrap">
-      <div class="sec-h"><h2>Documentation</h2></div>
+      <div class="sec-h">
+        <span class="eyebrow">Documentation</span>
+        <h2>Technical reference</h2>
+      </div>
       <div class="sec-body cards">
-        <a class="card-link" href="method.html"><h3>Method</h3><p>Stage-by-stage pseudocode, geometric constants, per-class fusion hyperparameters, and city-scale tiling.</p><span class="go">Read method</span></a>
-        <a class="card-link" href="data.html"><h3>Data formats</h3><p>Schemas for the panorama index, reference layers, run folder, detection records, and asset tables.</p><span class="go">Read formats</span></a>
-        <a class="card-link" href="evaluation.html"><h3>Evaluation</h3><p>Hungarian matching protocol, NYC Open Data reference layers, disjoint test region, and per-class results.</p><span class="go">Read evaluation</span></a>
-        <a class="card-link" href="performance.html"><h3>Performance</h3><p>Multi-GPU throughput benchmarks and measured fidelity impact of every inference optimization.</p><span class="go">Read benchmarks</span></a>
+        <a class="card-link" href="method.html"><h3>Method</h3><p>Stage-by-stage pseudocode, geometric constants, per-class fusion hyperparameters, and city-scale tiling.</p><span class="go">Read method →</span></a>
+        <a class="card-link" href="data.html"><h3>Data formats</h3><p>Schemas for the panorama index, reference layers, run folder, detection records, and asset tables.</p><span class="go">Read formats →</span></a>
+        <a class="card-link" href="evaluation.html"><h3>Evaluation</h3><p>Hungarian matching protocol, NAD83 datum alignment, label-blind visual audit, and per-class metrics.</p><span class="go">Read evaluation →</span></a>
+        <a class="card-link" href="performance.html"><h3>Performance</h3><p>Multi-GPU throughput benchmarks and measured fidelity impact of every inference optimization.</p><span class="go">Read benchmarks →</span></a>
       </div>
     </div>
   </section>
 
   <section class="block" id="citation">
-    <div class="wrap stack">
-      <div>
-        <div class="sec-h"><h2>Citation</h2></div>
-<pre style="margin-top:24px"><code>@misc{turkcan2026streetnet,
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Citation &amp; Licensing</span>
+        <h2>Cite StreetNet</h2>
+      </div>
+      <div class="sec-body cite-grid">
+        <div>
+<pre class="bib"><code>@misc{turkcan2026streetnet,
   author    = {Turkcan, Mehmet Kerem},
-  title     = {{StreetNet}: Open-Vocabulary Street Asset Inventories from Panoramas at City Scale},
+  title     = {{StreetNet}: Open-Vocabulary Street Asset Inventories
+               from Panoramas at City Scale},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24665400},
   url       = {https://doi.org/10.5281/zenodo.24665400}
 }</code></pre>
-      </div>
-      <div>
-        <div class="sec-h"><h2>Acknowledgments</h2></div>
-        <p style="margin-top:24px">This research is supported by the ERC for Smart Streetscapes, funded through NSF award EEC-2133516.</p>
-      </div>
-      <div>
-        <div class="sec-h"><h2>License</h2></div>
-        <dl class="kv" style="margin-top:24px">
-          <dt>Code</dt><dd>GNU Affero General Public License v3.0 or later</dd>
-          <dt>Asset map</dt><dd>CC BY-NC 4.0 (see the <a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">dataset card</a>)</dd>
-          <dt>Models</dt><dd>SAM 3.1, Mask2Former, MoGe-3, and SigLIP 2 under their respective licenses</dd>
-          <dt>Imagery</dt><dd>Google Street View (Imagery © Google); excerpts shown in figures and videos solely to illustrate the method</dd>
-          <dt>Reference data</dt><dd>NYC Open Data</dd>
-        </dl>
+          <div class="info-card" style="margin-top:20px">
+            <h3>Acknowledgments</h3>
+            <p>This research is supported by the ERC for Smart Streetscapes, funded through NSF award EEC-2133516.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Licenses &amp; attribution</h3>
+          <dl class="kv">
+            <dt>Preprint</dt><dd>CC BY 4.0 (<a href="https://doi.org/10.5281/zenodo.24665400">Zenodo</a>)</dd>
+            <dt>Code</dt><dd>AGPL-3.0-or-later (<a href="https://github.com/mkturkcan/streetnet/blob/main/LICENSE">GitHub</a>)</dd>
+            <dt>Dataset</dt><dd>CC BY-NC 4.0 (<a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">Hugging Face</a>)</dd>
+            <dt>Models</dt><dd>SAM 3.1, Mask2Former, MoGe-3, SigLIP 2</dd>
+            <dt>Imagery</dt><dd>Google Street View (Imagery © Google)</dd>
+            <dt>Reference</dt><dd>NYC Open Data</dd>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -325,8 +431,24 @@ streetnet verify --index panos.parquet --images panoramas/ --run runs/city --map
 
 <footer>
   <div class="wrap">
-    <span>StreetNet · Imagery © Google · Reference data &amp; basemap: NYC Open Data</span>
-    <span><a href="https://doi.org/10.5281/zenodo.24665400">Paper</a> &emsp; <a href="https://github.com/mkturkcan/streetnet">GitHub</a> &emsp; <a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">Dataset</a> &emsp; <a href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Viewer</a> &emsp; <a href="method.html">Method</a></span>
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="assets/img/logo.svg" width="26" height="26" alt="">
+        <span><strong>StreetNet</strong> · Columbia University</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://doi.org/10.5281/zenodo.24665400">Paper</a>
+        <a href="https://huggingface.co/spaces/mehmetkeremturkcan/streetnet-viewer">Map Viewer</a>
+        <a href="https://github.com/mkturkcan/streetnet">Code</a>
+        <a href="https://huggingface.co/datasets/mehmetkeremturkcan/streetnet-nyc">Dataset</a>
+        <a href="method.html">Method</a>
+        <a href="evaluation.html">Evaluation</a>
+      </div>
+    </div>
+    <div class="foot-sub">
+      <span>Imagery © Google · Reference data &amp; basemap: NYC Open Data</span>
+      <span>DOI 10.5281/zenodo.24665400</span>
+    </div>
   </div>
 </footer>
 </body>

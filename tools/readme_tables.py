@@ -175,6 +175,21 @@ def nyc_html(S: dict) -> str:
         "<p>The dataset distributes the fused asset map, municipal reference points, and evaluation region geometry; no imagery or panorama identifiers are included.</p>"])
 
 
+def replace_inline(path: Path, name: str, body: str):
+    text = path.read_text()
+    pat = re.compile(rf"(<!-- {name}:start -->).*?(<!-- {name}:end -->)", re.S)
+    if pat.search(text):
+        path.write_text(pat.sub(lambda m: m.group(1) + body + m.group(2), text))
+
+
+def short_count(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f}M"
+    if n >= 10_000:
+        return f"{round(n / 1_000):,}k"
+    return f"{n:,}"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dataset", help="the exported dataset folder (tools/export_nyc_dataset.py --out)")
@@ -190,6 +205,8 @@ def main():
         replace_block(index, "nyc", nyc_html(S))
         replace_block(evaluation, "accuracy", "\n".join(accuracy_rows(S, with_error=True)))
         replace_block(index, "accuracy", accuracy_html(S))
+        replace_inline(index, "stat-assets", short_count(int(S["n_assets"])))
+        replace_inline(index, "stat-panos", f"{short_count(int(S['n_panos']))} panoramas across 5 boroughs")
     import pages  # tools/pages.py
     pages.build()
     print("tables updated; documentation pages rebuilt")

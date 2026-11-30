@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="3" width="12" height="12" rx="3.5" fill="#2a78d6"/><rect x="17" y="3" width="12" height="12" rx="3.5" fill="#eb6834"/><rect x="3" y="17" width="12" height="12" rx="3.5" fill="#1baf7a"/><rect x="17" y="17" width="12" height="12" rx="3.5" fill="#008300"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sn-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2434"/>
+      <stop offset="100%" stop-color="#0b1019"/>
+    </linearGradient>
+    <clipPath id="sn-clip">
+      <rect x="2" y="2" width="60" height="60" rx="15"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sn-bg)"/>
+  <g clip-path="url(#sn-clip)">
+    <rect x="25.5" y="0" width="13" height="64" fill="#ffffff" fill-opacity="0.11"/>
+    <rect x="0" y="25.5" width="64" height="13" fill="#ffffff" fill-opacity="0.11"/>
+    <path d="M32 32L17 17M32 32L47 17M32 32L17 47M32 32L47 47" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="7" fill="#0d1422" stroke="#ffffff" stroke-width="2.6"/>
+    <circle cx="32" cy="32" r="2.8" fill="#60a5fa"/>
+    <rect x="10.5" y="10.5" width="12" height="12" rx="3.6" fill="#3b82f6"/>
+    <rect x="41.5" y="10.5" width="12" height="12" rx="3.6" fill="#f97316"/>
+    <rect x="10.5" y="41.5" width="12" height="12" rx="3.6" fill="#10b981"/>
+    <rect x="41.5" y="41.5" width="12" height="12" rx="3.6" fill="#f59e0b"/>
+  </g>
+</svg>

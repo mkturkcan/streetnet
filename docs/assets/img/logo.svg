@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sn-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2434"/>
+      <stop offset="100%" stop-color="#0b1019"/>
+    </linearGradient>
+    <linearGradient id="sn-rim" x1="32" y1="1" x2="32" y2="63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="sn-glow" cx="32" cy="32" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sn-clip">
+      <rect x="2" y="2" width="60" height="60" rx="15"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sn-bg)"/>
+  <g clip-path="url(#sn-clip)">
+    <circle cx="32" cy="32" r="26" fill="url(#sn-glow)"/>
+    <!-- Street corridors (avenue + cross-street) -->
+    <rect x="25.5" y="0" width="13" height="64" fill="#ffffff" fill-opacity="0.09"/>
+    <rect x="0" y="25.5" width="64" height="13" fill="#ffffff" fill-opacity="0.09"/>
+    <!-- Curb hairlines -->
+    <path d="M25.5 0V25.5H0M38.5 0V25.5H64M25.5 64V38.5H0M38.5 64V38.5H64" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
+    <!-- Subtle projection rays from panorama center to four curbside asset nodes -->
+    <path d="M32 32L17 17M32 32L47 17M32 32L17 47M32 32L47 47" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.35" stroke-linecap="round"/>
+    <!-- Panoramic sensor aperture ring at intersection center -->
+    <circle cx="32" cy="32" r="6.5" fill="#0d1422" stroke="#ffffff" stroke-width="2.2"/>
+    <circle cx="32" cy="32" r="2.6" fill="#60a5fa"/>
+    <!-- Four semantic street asset nodes anchored at block corners -->
+    <rect x="11.5" y="11.5" width="10.5" height="10.5" rx="3.2" fill="#3b82f6" stroke="#0d1422" stroke-width="1.6"/>
+    <rect x="42" y="11.5" width="10.5" height="10.5" rx="3.2" fill="#f97316" stroke="#0d1422" stroke-width="1.6"/>
+    <rect x="11.5" y="42" width="10.5" height="10.5" rx="3.2" fill="#10b981" stroke="#0d1422" stroke-width="1.6"/>
+    <rect x="42" y="42" width="10.5" height="10.5" rx="3.2" fill="#f59e0b" stroke="#0d1422" stroke-width="1.6"/>
+  </g>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="14.4" stroke="url(#sn-rim)" stroke-width="1.2"/>
+</svg>
